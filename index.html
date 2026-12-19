@@ -112,7 +112,8 @@ ul.liste li{margin:6px 0}
 .contact p{max-width:640px;margin:0 auto 8px}
 .contact .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .contact .btn{background:var(--terra);color:#fff!important;border-color:var(--terra)}
-.contact .btn.secondaire{background:transparent;color:var(--blanc)!important}
+.contact .btn.secondaire{background:transparent;color:#fff!important;border-color:#fff;cursor:pointer;font-size:1rem}
+#email-revele a{color:#fff;font-weight:700;font-size:1.05rem}
 footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;background:#fffaf0;border-top:2px solid var(--sable)}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 ::selection{background:var(--sable)}
@@ -301,6 +302,13 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;back
       <a class="btn" href="https://www.gites-de-france.com/fr/grand-est/bas-rhin/les-chataigniers-h67g013349" rel="noopener">Réserver sur Gîtes de France</a>
     </div>
     <p style="margin-top:16px;font-size:.95rem">Gîte Les Châtaigniers — référence H67G013349</p>
+    <p style="margin-top:28px">Une question avant de réserver ? Écrivez-nous :</p>
+    <div class="actions">
+      <button class="btn secondaire" id="afficher-email" type="button">Afficher notre adresse e-mail</button>
+      <span id="email-revele" aria-live="polite"></span>
+    </div>
+    <noscript><p style="font-size:.95rem">Activez JavaScript pour afficher l'adresse, ou passez par la messagerie Gîtes de France.</p></noscript>
+    <p style="margin-top:20px;font-size:.9rem;opacity:.85">Attention aux arnaques : nous ne demandons jamais de paiement en dehors de Gîtes de France, et notre seule adresse est celle affichée ci-dessus après un clic.</p>
   </div>
 </section>
 
@@ -308,5 +316,20 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;back
   <div class="wrap">© Gîte Les Châtaigniers — Lucienne et Charles Fahrlaender, 13 rue des Vosges, 67220 Breitenbach · <a href="https://www.gites-de-france.com/fr/grand-est/bas-rhin/les-chataigniers-h67g013349" rel="noopener">Fiche Gîtes de France H67G013349</a></div>
 </footer>
 
+<script>
+// Adresse assemblée uniquement au clic : elle n'apparaît pas en clair dans la page,
+// ce qui la protège des robots collecteurs d'adresses (spam et arnaques).
+document.getElementById('afficher-email').addEventListener('click', function () {
+  var morceaux = ['selrahc-rednahrhaf', 'rf.o odanaw'.replace(' ', '')];
+  var adresse = morceaux[0].split('').reverse().join('') + '@' + morceaux[1].split('').reverse().join('');
+  var lien = document.createElement('a');
+  lien.href = 'mailto:' + adresse;
+  lien.textContent = adresse;
+  var zone = document.getElementById('email-revele');
+  zone.textContent = '';
+  zone.appendChild(lien);
+  this.remove();
+});
+</script>
 </body>
 </html>
