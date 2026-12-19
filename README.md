@@ -26,4 +26,4 @@ le gîte de Lucienne et Charles Fahrlaender à Breitenbach (67220), dans le Val 
 La réservation se fait sur la page du gîte sur Gîtes de France
 (référence H67G013349) : https://www.gites-de-france.com/fr/grand-est/bas-rhin/les-chataigniers-h67g013349
 
-Adresse du gîte : 11 Site des Sapins, 67220 Breitenbach
+Adresse du gîte : 13 rue des Vosges, 67220 Breitenbach
