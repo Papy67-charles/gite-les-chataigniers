@@ -53,15 +53,21 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
     headers: { 'Accept': 'application/json' },
     body: donnees
   }).then(function (reponse) {
-    if (!reponse.ok) throw new Error('envoi refusé');
-    return reponse.json();
+    return reponse.json().catch(function () { return {}; }).then(function (resultat) {
+      if (!reponse.ok || resultat.success === 'false' || resultat.success === false) {
+        throw new Error(resultat.message || 'envoi refusé');
+      }
+      return resultat;
+    });
   }).then(function () {
     formulaire.reset();
     etat.className = 'etat ok';
     etat.textContent = 'Merci, votre demande est bien envoyée. Nous vous répondrons par e-mail.';
-  }).catch(function () {
+  }).catch(function (erreur) {
     etat.className = 'etat erreur';
-    etat.textContent = "L'envoi a échoué. Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
+    etat.textContent = /activ/i.test(erreur.message)
+      ? "Le formulaire vient d'être mis en service : merci de réessayer dans quelques minutes, ou écrivez-nous grâce au bouton ci-dessous."
+      : "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
   }).finally(function () { bouton.disabled = false; });
 });
 </script>
