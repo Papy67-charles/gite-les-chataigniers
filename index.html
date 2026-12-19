@@ -397,6 +397,9 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
   bouton.disabled = true;
   etat.className = 'etat';
   etat.textContent = 'Envoi en cours, merci de patienter quelques secondes…';
+  var patience = setTimeout(function () {
+    etat.textContent = 'Votre demande est en cours de transmission, cela peut prendre jusqu\'à une minute. Merci de ne pas renvoyer le formulaire.';
+  }, 10000);
   fetch('https://formsubmit.co/ajax/' + destination, {
     method: 'POST',
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
@@ -417,7 +420,7 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
     etat.textContent = /activ/i.test(erreur.message)
       ? "Le formulaire vient d'être mis en service : merci de réessayer dans quelques minutes, ou écrivez-nous grâce au bouton ci-dessous."
       : "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
-  }).finally(function () { bouton.disabled = false; });
+  }).finally(function () { clearTimeout(patience); bouton.disabled = false; });
 });
 </script>
 </body>
