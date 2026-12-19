@@ -385,8 +385,7 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
   var etat = document.getElementById('formulaire-etat');
   var bouton = formulaire.querySelector('button[type="submit"]');
   if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
-  var morceaux = ['tcatnoc', 'rf.sreingiatahcseletig'.split('').reverse().join('')];
-  var destination = morceaux[0].split('').reverse().join('') + '@' + morceaux[1];
+  var destination = '053aa3ad4c98142f5271d9b7ec328278';
   var champs = new FormData(formulaire);
   var donnees = {
     nom: champs.get('nom'), email: champs.get('email'),
