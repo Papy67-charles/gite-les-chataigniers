@@ -132,7 +132,52 @@ ul.liste li{margin:6px 0}
 footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;background:#fffaf0;border-top:2px solid var(--sable)}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 ::selection{background:var(--sable)}
-@media (max-width:640px){section{padding:44px 0}nav a.lien{display:none}nav a.lien.reserver{display:inline-block}}
+
+/* Visualisation des photos en plein écran */
+.carte img,.galerie img{cursor:zoom-in}
+.visionneuse{position:fixed;inset:0;z-index:50;background:rgba(24,18,12,.94);display:none;
+  flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.visionneuse.ouverte{display:flex}
+.visionneuse img{max-width:min(1100px,100%);max-height:82vh;object-fit:contain;border-radius:6px}
+.visionneuse .legende{color:#f3e7d3;font-family:Georgia,serif;font-style:italic;margin:14px 0 0;text-align:center}
+.visionneuse .compteur{color:#cbb894;font-family:'Segoe UI',system-ui,sans-serif;font-size:.85rem;margin-top:4px}
+.visionneuse button{position:absolute;background:rgba(251,243,228,.12);color:#fbf3e4;border:1px solid rgba(251,243,228,.4);
+  width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer;line-height:1}
+.visionneuse button:hover{background:rgba(251,243,228,.28)}
+.visionneuse .fermer{top:16px;right:16px}
+.visionneuse .precedent{left:14px;top:50%;transform:translateY(-50%)}
+.visionneuse .suivant{right:14px;top:50%;transform:translateY(-50%)}
+body.sans-defilement{overflow:hidden}
+
+/* Menu mobile */
+.bouton-menu{display:none;background:transparent;border:1px solid #d9c39a;border-radius:8px;
+  padding:9px 14px;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600;color:var(--brun);cursor:pointer}
+@media (max-width:820px){
+  .bouton-menu{display:inline-block;margin-left:auto}
+  nav .wrap{gap:10px}
+  nav a.lien{display:none;width:100%;padding:10px 4px;border-top:1px solid #ead9bd;font-size:1rem}
+  nav.menu-ouvert a.lien{display:block}
+  nav.menu-ouvert a.lien.reserver{display:block;text-align:center;margin:8px 0 4px}
+  nav a.lien.reserver{width:auto}
+  .hero img.fond{height:min(62vh,480px)}
+  .hero .voile{padding:24px 16px}
+  .hero .actions{flex-direction:column;width:100%}
+  .hero .actions .btn{width:100%;text-align:center;padding:14px 20px}
+  section{padding:44px 0;scroll-margin-top:58px}
+  .wrap{padding:0 16px}
+  .grille.c2,.grille.c3{grid-template-columns:1fr}
+  .carte img{height:230px}
+  .galerie{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .galerie img{height:140px}
+  .tarifs{grid-template-columns:1fr 1fr}
+  .formulaire{padding:22px 18px}
+  .formulaire input,.formulaire textarea,.formulaire select{font-size:16px;padding:12px}
+  .contact .actions{flex-direction:column}
+  .contact .actions .btn{width:100%;text-align:center}
+  .visionneuse{padding:12px}
+  .visionneuse .precedent{left:8px}.visionneuse .suivant{right:8px}
+}
+@media (max-width:420px){.tarifs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,6 +185,7 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;back
 <nav aria-label="Navigation principale">
   <div class="wrap">
     <a class="logo" href="#accueil">Gîte Les Châtaigniers</a>
+    <button class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
     <a class="lien" href="#gite">Le gîte</a>
     <a class="lien" href="#tarifs">Tarifs</a>
     <a class="lien" href="#breitenbach">Breitenbach</a>
@@ -421,6 +467,93 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
     etat.textContent = "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
   }).finally(function () { clearTimeout(patience); bouton.disabled = false; });
 });
+</script>
+
+<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <button class="fermer" id="visionneuse-fermer" aria-label="Fermer">&times;</button>
+  <button class="precedent" id="visionneuse-precedent" aria-label="Photo précédente">&#8249;</button>
+  <img id="visionneuse-img" src="" alt="">
+  <p class="legende" id="visionneuse-legende"></p>
+  <p class="compteur" id="visionneuse-compteur"></p>
+  <button class="suivant" id="visionneuse-suivant" aria-label="Photo suivante">&#8250;</button>
+</div>
+
+<script>
+// Menu mobile
+(function () {
+  var bouton = document.getElementById('bouton-menu');
+  var nav = document.querySelector('nav');
+  bouton.addEventListener('click', function () {
+    var ouvert = nav.classList.toggle('menu-ouvert');
+    bouton.setAttribute('aria-expanded', ouvert);
+    bouton.textContent = ouvert ? 'Fermer' : 'Menu';
+  });
+  nav.querySelectorAll('a.lien').forEach(function (lien) {
+    lien.addEventListener('click', function () {
+      nav.classList.remove('menu-ouvert');
+      bouton.setAttribute('aria-expanded', 'false');
+      bouton.textContent = 'Menu';
+    });
+  });
+})();
+
+// Visualisation des photos : clic pour ouvrir en plein écran
+(function () {
+  var photos = Array.prototype.slice.call(document.querySelectorAll('.carte img, .galerie img'));
+  var boite = document.getElementById('visionneuse');
+  var image = document.getElementById('visionneuse-img');
+  var legende = document.getElementById('visionneuse-legende');
+  var compteur = document.getElementById('visionneuse-compteur');
+  var index = 0;
+
+  function legendeDe(img) {
+    var figure = img.closest('figure');
+    if (figure) { var cap = figure.querySelector('figcaption'); if (cap) return cap.textContent; }
+    var carte = img.closest('.carte');
+    if (carte) { var titre = carte.querySelector('h3'); if (titre) return titre.textContent; }
+    return img.alt || '';
+  }
+  function afficher(i) {
+    index = (i + photos.length) % photos.length;
+    image.src = photos[index].src;
+    image.alt = photos[index].alt || '';
+    legende.textContent = legendeDe(photos[index]);
+    compteur.textContent = (index + 1) + ' / ' + photos.length;
+  }
+  function ouvrir(i) {
+    afficher(i);
+    boite.classList.add('ouverte');
+    document.body.classList.add('sans-defilement');
+    document.getElementById('visionneuse-fermer').focus();
+  }
+  function fermer() {
+    boite.classList.remove('ouverte');
+    document.body.classList.remove('sans-defilement');
+    image.src = '';
+  }
+  photos.forEach(function (img, i) {
+    img.title = 'Cliquer pour agrandir';
+    img.addEventListener('click', function () { ouvrir(i); });
+  });
+  document.getElementById('visionneuse-fermer').addEventListener('click', fermer);
+  document.getElementById('visionneuse-precedent').addEventListener('click', function () { afficher(index - 1); });
+  document.getElementById('visionneuse-suivant').addEventListener('click', function () { afficher(index + 1); });
+  boite.addEventListener('click', function (e) { if (e.target === boite) fermer(); });
+  document.addEventListener('keydown', function (e) {
+    if (!boite.classList.contains('ouverte')) return;
+    if (e.key === 'Escape') fermer();
+    if (e.key === 'ArrowLeft') afficher(index - 1);
+    if (e.key === 'ArrowRight') afficher(index + 1);
+  });
+  var departX = null;
+  boite.addEventListener('touchstart', function (e) { departX = e.changedTouches[0].clientX; }, { passive: true });
+  boite.addEventListener('touchend', function (e) {
+    if (departX === null) return;
+    var ecart = e.changedTouches[0].clientX - departX;
+    if (Math.abs(ecart) > 50) afficher(index + (ecart < 0 ? 1 : -1));
+    departX = null;
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
