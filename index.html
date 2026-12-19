@@ -385,28 +385,29 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
   var etat = document.getElementById('formulaire-etat');
   var bouton = formulaire.querySelector('button[type="submit"]');
   if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
-  var destination = '053aa3ad4c98142f5271d9b7ec328278';
+  var cleAcces = '078136fe-bb4b-4310-9661-3db5eceb7f3e'; // clé publique Web3Forms
   var champs = new FormData(formulaire);
   var donnees = {
+    access_key: cleAcces,
+    subject: '[Site] Demande de contact — ' + champs.get('nom'),
+    from_name: 'Site Gîte Les Châtaigniers',
     nom: champs.get('nom'), email: champs.get('email'),
     dates: champs.get('dates'), personnes: champs.get('personnes'),
-    message: champs.get('message'), _honey: champs.get('_honey'),
-    _subject: '[Site] Demande de contact — ' + champs.get('nom'),
-    _template: 'table', _captcha: 'false'
+    message: champs.get('message'), botcheck: champs.get('_honey') || ''
   };
   bouton.disabled = true;
   etat.className = 'etat';
   etat.textContent = 'Envoi en cours, merci de patienter quelques secondes…';
   var patience = setTimeout(function () {
-    etat.textContent = 'Votre demande est en cours de transmission, cela peut prendre jusqu\'à une minute. Merci de ne pas renvoyer le formulaire.';
+    etat.textContent = 'Votre demande est en cours de transmission, merci de patienter encore un instant sans renvoyer le formulaire.';
   }, 10000);
-  fetch('https://formsubmit.co/ajax/' + destination, {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
     body: JSON.stringify(donnees)
   }).then(function (reponse) {
     return reponse.json().catch(function () { return {}; }).then(function (resultat) {
-      if (!reponse.ok || resultat.success === 'false' || resultat.success === false) {
+      if (!reponse.ok || resultat.success !== true) {
         throw new Error(resultat.message || 'envoi refusé');
       }
       return resultat;
@@ -417,9 +418,7 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
     etat.textContent = 'Merci, votre demande est bien envoyée. Nous vous répondrons par e-mail.';
   }).catch(function (erreur) {
     etat.className = 'etat erreur';
-    etat.textContent = /activ/i.test(erreur.message)
-      ? "Le formulaire vient d'être mis en service : merci de réessayer dans quelques minutes, ou écrivez-nous grâce au bouton ci-dessous."
-      : "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
+    etat.textContent = "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
   }).finally(function () { clearTimeout(patience); bouton.disabled = false; });
 });
 </script>
