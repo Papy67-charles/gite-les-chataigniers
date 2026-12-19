@@ -30,46 +30,6 @@
   }
 }
 
-// Formulaire de contact : la demande est transmise par e-mail dans la boîte
-// du gîte (visible ensuite dans le dashboard mail), objet préfixé [Site].
-// L'adresse de destination est assemblée ici, jamais en clair dans la page.
-document.getElementById('formulaire-contact').addEventListener('submit', function (evenement) {
-  evenement.preventDefault();
-  var formulaire = this;
-  var etat = document.getElementById('formulaire-etat');
-  var bouton = formulaire.querySelector('button[type="submit"]');
-  if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
-  var morceaux = ['tcatnoc', 'rf.sreingiatahcseletig'.split('').reverse().join('')];
-  var destination = morceaux[0].split('').reverse().join('') + '@' + morceaux[1];
-  var donnees = new FormData(formulaire);
-  donnees.append('_subject', '[Site] Demande de contact — ' + donnees.get('nom'));
-  donnees.append('_template', 'table');
-  donnees.append('_captcha', 'false');
-  bouton.disabled = true;
-  etat.className = 'etat';
-  etat.textContent = 'Envoi en cours…';
-  fetch('https://formsubmit.co/ajax/' + destination, {
-    method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: donnees
-  }).then(function (reponse) {
-    return reponse.json().catch(function () { return {}; }).then(function (resultat) {
-      if (!reponse.ok || resultat.success === 'false' || resultat.success === false) {
-        throw new Error(resultat.message || 'envoi refusé');
-      }
-      return resultat;
-    });
-  }).then(function () {
-    formulaire.reset();
-    etat.className = 'etat ok';
-    etat.textContent = 'Merci, votre demande est bien envoyée. Nous vous répondrons par e-mail.';
-  }).catch(function (erreur) {
-    etat.className = 'etat erreur';
-    etat.textContent = /activ/i.test(erreur.message)
-      ? "Le formulaire vient d'être mis en service : merci de réessayer dans quelques minutes, ou écrivez-nous grâce au bouton ci-dessous."
-      : "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
-  }).finally(function () { bouton.disabled = false; });
-});
 </script>
 <style>
 :root{
@@ -414,6 +374,47 @@ document.getElementById('afficher-email').addEventListener('click', function () 
   zone.textContent = '';
   zone.appendChild(lien);
   this.remove();
+});
+
+// Formulaire de contact : la demande est transmise par e-mail dans la boîte
+// du gîte (visible ensuite dans le dashboard mail), objet préfixé [Site].
+// L'adresse de destination est assemblée ici, jamais en clair dans la page.
+document.getElementById('formulaire-contact').addEventListener('submit', function (evenement) {
+  evenement.preventDefault();
+  var formulaire = this;
+  var etat = document.getElementById('formulaire-etat');
+  var bouton = formulaire.querySelector('button[type="submit"]');
+  if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
+  var morceaux = ['tcatnoc', 'rf.sreingiatahcseletig'.split('').reverse().join('')];
+  var destination = morceaux[0].split('').reverse().join('') + '@' + morceaux[1];
+  var donnees = new FormData(formulaire);
+  donnees.append('_subject', '[Site] Demande de contact — ' + donnees.get('nom'));
+  donnees.append('_template', 'table');
+  donnees.append('_captcha', 'false');
+  bouton.disabled = true;
+  etat.className = 'etat';
+  etat.textContent = 'Envoi en cours…';
+  fetch('https://formsubmit.co/ajax/' + destination, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: donnees
+  }).then(function (reponse) {
+    return reponse.json().catch(function () { return {}; }).then(function (resultat) {
+      if (!reponse.ok || resultat.success === 'false' || resultat.success === false) {
+        throw new Error(resultat.message || 'envoi refusé');
+      }
+      return resultat;
+    });
+  }).then(function () {
+    formulaire.reset();
+    etat.className = 'etat ok';
+    etat.textContent = 'Merci, votre demande est bien envoyée. Nous vous répondrons par e-mail.';
+  }).catch(function (erreur) {
+    etat.className = 'etat erreur';
+    etat.textContent = /activ/i.test(erreur.message)
+      ? "Le formulaire vient d'être mis en service : merci de réessayer dans quelques minutes, ou écrivez-nous grâce au bouton ci-dessous."
+      : "L'envoi a échoué (" + erreur.message + "). Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
+  }).finally(function () { bouton.disabled = false; });
 });
 </script>
 </body>
