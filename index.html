@@ -387,17 +387,21 @@ document.getElementById('formulaire-contact').addEventListener('submit', functio
   if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
   var morceaux = ['tcatnoc', 'rf.sreingiatahcseletig'.split('').reverse().join('')];
   var destination = morceaux[0].split('').reverse().join('') + '@' + morceaux[1];
-  var donnees = new FormData(formulaire);
-  donnees.append('_subject', '[Site] Demande de contact — ' + donnees.get('nom'));
-  donnees.append('_template', 'table');
-  donnees.append('_captcha', 'false');
+  var champs = new FormData(formulaire);
+  var donnees = {
+    nom: champs.get('nom'), email: champs.get('email'),
+    dates: champs.get('dates'), personnes: champs.get('personnes'),
+    message: champs.get('message'), _honey: champs.get('_honey'),
+    _subject: '[Site] Demande de contact — ' + champs.get('nom'),
+    _template: 'table', _captcha: 'false'
+  };
   bouton.disabled = true;
   etat.className = 'etat';
-  etat.textContent = 'Envoi en cours…';
+  etat.textContent = 'Envoi en cours, merci de patienter quelques secondes…';
   fetch('https://formsubmit.co/ajax/' + destination, {
     method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: donnees
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(donnees)
   }).then(function (reponse) {
     return reponse.json().catch(function () { return {}; }).then(function (resultat) {
       if (!reponse.ok || resultat.success === 'false' || resultat.success === false) {
