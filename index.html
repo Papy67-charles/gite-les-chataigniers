@@ -29,6 +29,41 @@
     "addressCountry": "FR"
   }
 }
+
+// Formulaire de contact : la demande est transmise par e-mail dans la boîte
+// du gîte (visible ensuite dans le dashboard mail), objet préfixé [Site].
+// L'adresse de destination est assemblée ici, jamais en clair dans la page.
+document.getElementById('formulaire-contact').addEventListener('submit', function (evenement) {
+  evenement.preventDefault();
+  var formulaire = this;
+  var etat = document.getElementById('formulaire-etat');
+  var bouton = formulaire.querySelector('button[type="submit"]');
+  if (!formulaire.checkValidity()) { formulaire.reportValidity(); return; }
+  var morceaux = ['tcatnoc', 'rf.sreingiatahc-sel-etig'.split('').reverse().join('')];
+  var destination = morceaux[0].split('').reverse().join('') + '@' + morceaux[1];
+  var donnees = new FormData(formulaire);
+  donnees.append('_subject', '[Site] Demande de contact — ' + donnees.get('nom'));
+  donnees.append('_template', 'table');
+  donnees.append('_captcha', 'false');
+  bouton.disabled = true;
+  etat.className = 'etat';
+  etat.textContent = 'Envoi en cours…';
+  fetch('https://formsubmit.co/ajax/' + destination, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: donnees
+  }).then(function (reponse) {
+    if (!reponse.ok) throw new Error('envoi refusé');
+    return reponse.json();
+  }).then(function () {
+    formulaire.reset();
+    etat.className = 'etat ok';
+    etat.textContent = 'Merci, votre demande est bien envoyée. Nous vous répondrons par e-mail.';
+  }).catch(function () {
+    etat.className = 'etat erreur';
+    etat.textContent = "L'envoi a échoué. Vous pouvez nous écrire directement grâce au bouton ci-dessous.";
+  }).finally(function () { bouton.disabled = false; });
+});
 </script>
 <style>
 :root{
@@ -114,6 +149,20 @@ ul.liste li{margin:6px 0}
 .contact .btn{background:var(--terra);color:#fff!important;border-color:var(--terra)}
 .contact .btn.secondaire{background:transparent;color:#fff!important;border-color:#fff;cursor:pointer;font-size:1rem}
 #email-revele a{color:#fff;font-weight:700;font-size:1.05rem}
+.formulaire{background:var(--blanc);color:var(--texte);text-align:left;max-width:640px;
+  margin:34px auto 0;padding:28px;border-radius:var(--rayon);box-shadow:var(--ombre)}
+.formulaire h3{margin:0 0 6px}
+.formulaire .intro-form{color:var(--muted);margin:0 0 10px;font-size:.96rem}
+.formulaire label{display:block;margin:14px 0 0;font-family:'Segoe UI',system-ui,sans-serif;font-size:.92rem;font-weight:600;color:var(--brun)}
+.formulaire input,.formulaire textarea,.formulaire select{width:100%;margin-top:5px;padding:10px 12px;
+  border:1px solid #d9c39a;border-radius:8px;background:#fff;font:inherit;font-weight:400;color:var(--texte)}
+.formulaire .deux-colonnes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.formulaire .deux-colonnes{grid-template-columns:1fr}}
+.formulaire button{margin-top:20px;width:100%;cursor:pointer;font-size:1rem}
+.formulaire .etat{margin:14px 0 0;font-size:.96rem}
+.formulaire .etat.ok{color:var(--vert);font-weight:700}
+.formulaire .etat.erreur{color:#a11}
+.piege{position:absolute;left:-9999px;top:-9999px}
 footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;background:#fffaf0;border-top:2px solid var(--sable)}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 ::selection{background:var(--sable)}
@@ -303,6 +352,35 @@ footer{padding:32px 0;text-align:center;color:var(--muted);font-size:.92rem;back
       <a class="btn" href="https://www.gites-de-france.com/fr/grand-est/bas-rhin/les-chataigniers-h67g013349" rel="noopener">Réserver sur Gîtes de France</a>
     </div>
     <p style="margin-top:16px;font-size:.95rem">Gîte Les Châtaigniers — référence H67G013349</p>
+    <form class="formulaire" id="formulaire-contact" novalidate>
+      <h3>Nous écrire</h3>
+      <p class="intro-form">Votre demande arrive directement dans notre boîte de réception, nous vous répondons par e-mail.</p>
+      <div class="deux-colonnes">
+        <label>Nom et prénom *
+          <input type="text" name="nom" autocomplete="name" required>
+        </label>
+        <label>Votre adresse e-mail *
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+      </div>
+      <div class="deux-colonnes">
+        <label>Dates de séjour envisagées
+          <input type="text" name="dates" placeholder="Ex. du 12 au 19 juillet">
+        </label>
+        <label>Nombre de personnes
+          <select name="personnes">
+            <option value="">—</option><option>1</option><option>2</option>
+            <option>3</option><option>4</option>
+          </select>
+        </label>
+      </div>
+      <label>Votre message *
+        <textarea name="message" rows="5" required placeholder="Bonjour, nous souhaiterions…"></textarea>
+      </label>
+      <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="etat" id="formulaire-etat" role="status" aria-live="polite"></p>
+    </form>
     <p style="margin-top:28px">Une question avant de réserver ? Écrivez-nous :</p>
     <div class="actions">
       <button class="btn secondaire" id="afficher-email" type="button">Afficher notre adresse e-mail</button>
