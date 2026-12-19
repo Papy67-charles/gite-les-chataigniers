@@ -21,8 +21,9 @@ le gîte de Lucienne et Charles Fahrlaender à Breitenbach (67220), dans le Val 
    personnalisé dans **Settings → Pages → Custom domain**, puis configurer les DNS
    chez l'hébergeur actuel selon les instructions de GitHub.
 
-## Contact du gîte
+## Réservation
 
-- Téléphone : 03 88 58 23 46
-- E-mail : fahrlaender-charles@wanadoo.fr
-- Adresse : 11 Site des Sapins, 67220 Breitenbach
+La réservation se fait sur la page du gîte sur Gîtes de France
+(référence H67G013349) : https://www.gites-de-france.com/fr/grand-est/bas-rhin/les-chataigniers-h67g013349
+
+Adresse du gîte : 11 Site des Sapins, 67220 Breitenbach
