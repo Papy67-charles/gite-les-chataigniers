@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gîte Les Châtaigniers — Breitenbach, Alsace (Val de Villé)</title>
+<meta name="description" content="Gîte Les Châtaigniers à Breitenbach (67220), maison vosgienne rénovée pour 4 personnes, classée 3 épis Gîtes de France, au pied du Champ du Feu, dans le Val de Villé en Alsace. Tarifs, photos, accès et réservation : 03 88 58 23 46.">
+<link rel="canonical" href="https://www.giteleschataigniers.fr/">
+<meta property="og:title" content="Gîte Les Châtaigniers — Breitenbach, Alsace">
+<meta property="og:description" content="Maison vosgienne rénovée pour 4 personnes, 3 épis Gîtes de France, près des forêts de châtaigniers et des sentiers de randonnée.">
+<meta property="og:image" content="https://www.giteleschataigniers.fr/wp-content/uploads/Village.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Gîte Les Châtaigniers",
+  "description": "Maison vosgienne rénovée pour 4 personnes, classée 3 épis Gîtes de France, à Breitenbach dans le Val de Villé (Alsace).",
+  "url": "https://www.giteleschataigniers.fr/",
+  "telephone": "+33388582346",
+  "email": "fahrlaender-charles@wanadoo.fr",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "11 Site des Sapins",
+    "postalCode": "67220",
+    "addressLocality": "Breitenbach",
+    "addressCountry": "FR"
+  }
+}
+</script>
+<style>
+:root{
+  --vert:#2f5233; --vert-clair:#4a7c59; --creme:#faf6ee; --sable:#f0e6d2;
+  --brun:#6b4a2f; --texte:#2b2b26; --muted:#6d6a5e; --blanc:#fff;
+  --rayon:16px; --ombre:0 10px 30px rgba(47,82,51,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--texte);background:var(--creme);line-height:1.65}
+h1,h2,h3{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.2;color:var(--vert)}
+a{color:var(--vert-clair)}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:10;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sable)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+nav .logo{font-family:'Segoe UI',system-ui,sans-serif;font-weight:700;color:var(--vert);text-decoration:none;font-size:1.1rem;margin-right:auto}
+nav a.lien{color:var(--texte);text-decoration:none;font-family:'Segoe UI',system-ui,sans-serif;font-size:.95rem}
+nav a.lien:hover{color:var(--vert-clair);text-decoration:underline}
+.btn{display:inline-block;background:var(--vert);color:var(--blanc)!important;text-decoration:none;
+  padding:11px 22px;border-radius:999px;font-family:'Segoe UI',system-ui,sans-serif;font-weight:600;border:2px solid var(--vert)}
+.btn:hover{background:var(--vert-clair)}
+.btn.secondaire{background:transparent;color:var(--vert)!important}
+.btn.secondaire:hover{background:var(--sable)}
+
+/* Hero */
+.hero{position:relative;color:var(--blanc);text-align:center}
+.hero img.fond{width:100%;height:min(78vh,620px);object-fit:cover}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(rgba(20,40,24,.25),rgba(20,40,24,.68));
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:36px 20px}
+.hero h1{color:var(--blanc);font-size:clamp(2rem,6vw,3.6rem);margin:0 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero p{max-width:720px;font-size:clamp(1rem,2.4vw,1.25rem);margin:0 0 20px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero .btn.secondaire{color:var(--blanc)!important;border-color:var(--blanc)}
+
+section{padding:64px 0}
+section h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 10px}
+.surtitre{font-family:'Segoe UI',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;
+  font-size:.8rem;font-weight:700;color:var(--brun);margin:0 0 6px}
+.intro{max-width:760px;color:var(--muted);font-size:1.08rem}
+.alt{background:var(--blanc)}
+
+/* Cartes et grilles */
+.grille{display:grid;gap:22px;margin-top:32px}
+.grille.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grille.c3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.carte{background:var(--blanc);border:1px solid var(--sable);border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre)}
+.alt .carte{background:var(--creme)}
+.carte img{width:100%;height:210px;object-fit:cover}
+.carte .corps{padding:20px 22px}
+.carte h3{margin:0 0 8px;font-size:1.15rem}
+.carte p{margin:0;color:var(--muted)}
+ul.liste{margin:14px 0 0;padding-left:20px}
+ul.liste li{margin:6px 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{background:var(--sable);color:var(--brun);border-radius:999px;padding:6px 14px;
+  font-family:'Segoe UI',system-ui,sans-serif;font-size:.9rem;font-weight:600}
+
+/* Tarifs */
+.tarifs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:32px}
+.tarif{background:var(--blanc);border:1px solid var(--sable);border-radius:var(--rayon);padding:24px;text-align:center;box-shadow:var(--ombre)}
+.tarif .prix{font-family:'Segoe UI',system-ui,sans-serif;font-size:2.1rem;font-weight:800;color:var(--vert)}
+.tarif .periode{color:var(--muted);font-family:'Segoe UI',system-ui,sans-serif}
+.note{color:var(--muted);font-size:.95rem;margin-top:18px}
+
+/* Galerie */
+.galerie{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:32px}
+.galerie figure{margin:0;border-radius:var(--rayon);overflow:hidden;box-shadow:var(--ombre);background:var(--blanc)}
+.galerie img{width:100%;height:190px;object-fit:cover;transition:transform .35s}
+.galerie figure:hover img{transform:scale(1.05)}
+.galerie figcaption{padding:10px 14px;font-family:'Segoe UI',system-ui,sans-serif;font-size:.92rem;color:var(--muted)}
+
+/* Contact */
+.contact{background:var(--vert);color:var(--blanc);text-align:center}
+.contact h2{color:var(--blanc)}
+.contact .surtitre{color:var(--sable)}
+.contact p{max-width:640px;margin:0 auto 8px}
+.contact .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.contact .btn{background:var(--blanc);color:var(--vert)!important;border-color:var(--blanc)}
+.contact .btn.secondaire{background:transparent;color:var(--blanc)!important}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){section{padding:44px 0}nav a.lien{display:none}nav a.lien.reserver{display:inline-block}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="logo" href="#accueil">🌰 Gîte Les Châtaigniers</a>
+    <a class="lien" href="#gite">Le gîte</a>
+    <a class="lien" href="#tarifs">Tarifs</a>
+    <a class="lien" href="#breitenbach">Breitenbach</a>
+    <a class="lien" href="#activites">À voir, à faire</a>
+    <a class="lien" href="#galerie">Galerie</a>
+    <a class="lien" href="#acces">Accès</a>
+    <a class="lien reserver btn" href="#contact">Réserver</a>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <img class="fond" src="https://www.giteleschataigniers.fr/wp-content/uploads/Village.jpg" alt="Vue du village de Breitenbach en Alsace">
+  <div class="voile">
+    <h1>Gîte Les Châtaigniers</h1>
+    <p>Venez vous ressourcer en Alsace, dans une jolie maison vosgienne rénovée à Breitenbach, à proximité des forêts de châtaigniers et des sentiers de randonnée.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Réserver — 03 88 58 23 46</a>
+      <a class="btn secondaire" href="#gite">Découvrir le gîte</a>
+    </div>
+  </div>
+</header>
+
+<section id="gite">
+  <div class="wrap">
+    <p class="surtitre">Le gîte</p>
+    <h2>Une maison indépendante et chaleureuse pour 4 personnes</h2>
+    <p class="intro">Ancienne maison rénovée dans un cadre naturel, verdoyant et reposant, en bordure d'un petit ruisseau, près d'une forêt de châtaigniers et de chemins de promenade offrant de beaux points de vue. À l'arrière : terrasse couverte et espace vert clos, avec une vue imprenable sur le massif vosgien environnant.</p>
+    <div class="badges">
+      <span class="badge">⭐ 3 épis Gîtes de France</span>
+      <span class="badge">👨‍👩‍👧 4 personnes</span>
+      <span class="badge">🛏️ 2 chambres</span>
+      <span class="badge">🌐 Connexion internet</span>
+      <span class="badge">🌳 Terrasse couverte &amp; jardin clos</span>
+    </div>
+
+    <div class="grille c3">
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/Gite.jpg" alt="Le Gîte Les Châtaigniers" loading="lazy">
+        <div class="corps"><h3>La maison</h3><p>Maison vosgienne indépendante, au calme, en bordure de ruisseau.</p></div>
+      </article>
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/Salon-10241.jpg" alt="Salon du gîte" loading="lazy">
+        <div class="corps"><h3>Salon &amp; salle à manger</h3><p>Espace détente, clic-clac, coin jeux pour enfants, petite bibliothèque, jeux de société. Télé sur demande.</p></div>
+      </article>
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/Cuisine-10241.jpg" alt="Cuisine du gîte" loading="lazy">
+        <div class="corps"><h3>Cuisine équipée</h3><p>Cuisine spacieuse et équipée, avec accès direct sur la terrasse couverte.</p></div>
+      </article>
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/Ch-framboise-1024.jpg" alt="Chambre du gîte" loading="lazy">
+        <div class="corps"><h3>Chambre 1</h3><p>2 lits individuels et une armoire.</p></div>
+      </article>
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/chambre-orange-10241.jpg" alt="Deuxième chambre du gîte" loading="lazy">
+        <div class="corps"><h3>Chambre 2</h3><p>1 lit double, 1 lit bébé et une grande armoire.</p></div>
+      </article>
+      <article class="carte">
+        <img src="https://www.giteleschataigniers.fr/wp-content/uploads/salle-de-bains-10241.jpg" alt="Salle de bains du gîte" loading="lazy">
+        <div class="corps"><h3>Salle de bains</h3><p>Baignoire avec douche, WC et lave-linge.</p></div>
+      </article>
+    </div>
+
+    <h3 style="margin-top:44px">À l'extérieur</h3>
+    <ul class="liste">
+      <li>Espace extérieur clos, pelouse avec balançoire et bac à sable</li>
+      <li>Jeux pour enfants, salon de jardin et chaises longues</li>
+      <li>Barbecue et table de ping-pong</li>
+    </ul>
+    <p class="note">Voir aussi la fiche du gîte sur <a href="https://www.gites-67.alsace" rel="noopener">Gîtes de France Alsace</a>.</p>
+  </div>
+</section>
+
+<section id="tarifs" class="alt">
+  <div class="wrap">
+    <p class="surtitre">Tarifs &amp; réservation</p>
+    <h2>Nos tarifs</h2>
+    <div class="tarifs">
+      <div class="tarif"><div class="prix">390&nbsp;€</div><div class="periode">Haute saison<br>et vacances de Noël</div></div>
+      <div class="tarif"><div class="prix">330&nbsp;€</div><div class="periode">Vacances scolaires<br>de printemps</div></div>
+      <div class="tarif"><div class="prix">320&nbsp;€</div><div class="periode">Moyenne saison</div></div>
+      <div class="tarif"><div class="prix">310&nbsp;€</div><div class="periode">Vacances de Toussaint<br>et de février</div></div>
+      <div class="tarif"><div class="prix">290&nbsp;€</div><div class="periode">Hors saison</div></div>
+      <div class="tarif"><div class="prix">160&nbsp;€</div><div class="periode">Week-end</div></div>
+    </div>
+    <p class="note">Tarifs repris du site actuel — merci de nous contacter pour confirmer les disponibilités et le prix de votre séjour.</p>
+  </div>
+</section>
+
+<section id="breitenbach">
+  <div class="wrap">
+    <p class="surtitre">Breitenbach et ses environs</p>
+    <h2>Au pied du Champ du Feu, dans le Val de Villé</h2>
+    <p class="intro">Niché au pied du massif du Champ du Feu (1 098 m), à 350 m d'altitude, le village de <a href="https://www.breitenbach.fr" rel="noopener">Breitenbach</a> est propice à de nombreuses randonnées sur des sentiers balisés, au cœur d'une nature abondante : points de vue et panoramas, arbres fruitiers et fleurs remarquables, grandes forêts de hêtres et de sapins, ruisseaux limpides et poissonneux, pâturages où l'on rencontre souvent chevreuils et cervidés.</p>
+    <p class="intro">Le village est aussi connu pour son site de <a href="https://www.grandvol.com" rel="noopener">parapente</a> et le <a href="https://www.parc-alsace-aventure.com" rel="noopener">Parc Alsace Aventure</a>, parcours acrobatique d'arbre en arbre. Proche à la fois de la montagne, du vignoble et de la plaine d'Alsace, le Val de Villé — l'une des plus belles et des plus ouvertes des vallées vosgiennes — vous séduira par son authenticité, son dynamisme et sa convivialité.</p>
+    <div class="grille c3">
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Prairie-10241.jpg" alt="Prairie à Breitenbach" loading="lazy"><div class="corps"><h3>Nature intacte</h3><p>Villages fleuris et colorés, produits du terroir, fêtes et manifestations toute l'année.</p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Parapentes-1024.jpg" alt="Parapentes au-dessus de Breitenbach" loading="lazy"><div class="corps"><h3>Parapente</h3><p>Un site de vol reconnu, au-dessus de la vallée.</p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/entree-village-1024.jpg" alt="Entrée du village de Breitenbach" loading="lazy"><div class="corps"><h3>À proximité : Albé</h3><p>Village viticole, seul du Val de Villé à bénéficier d'une AOC pour ses vins d'Alsace, avec la Maison du Val de Villé et le centre équestre Équivallée.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="activites" class="alt">
+  <div class="wrap">
+    <p class="surtitre">À voir, à faire</p>
+    <h2>Préparer votre séjour dans la Vallée de Villé</h2>
+    <p class="intro">Offices de tourisme : <a href="https://www.tourisme-valdeville.fr" rel="noopener">Vallée de Villé</a> · <a href="https://www.selestat-haut-koenigsbourg.com" rel="noopener">Sélestat</a> · <a href="https://www.paysdebarr.fr" rel="noopener">Barr</a> · <a href="https://www.tourisme-alsace.com" rel="noopener">Tourisme Alsace</a></p>
+    <div class="grille c3">
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/koenigsbourg.png" alt="Château du Haut-Kœnigsbourg" loading="lazy"><div class="corps"><h3>Château du Haut-Kœnigsbourg</h3><p>Plongez dans l'atmosphère du Moyen Âge dans ce château fort restauré au début du XX<sup>e</sup> siècle. <a href="https://www.haut-koenigsbourg.fr" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/cigoland.jpg" alt="Cigoland" loading="lazy"><div class="corps"><h3>Cigoland</h3><p>Au pied du Haut-Kœnigsbourg, entre Sélestat et Kintzheim : parc d'attractions et animalier dédié à la cigogne blanche. <a href="https://www.cigoland.fr" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/aigles.png" alt="Volerie des Aigles" loading="lazy"><div class="corps"><h3>Volerie des Aigles</h3><p>Observez les plus beaux rapaces du monde en plein ciel, dans un spectacle impressionnant. <a href="https://www.voleriedesaigles.com" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/singes.png" alt="Montagne des Singes" loading="lazy"><div class="corps"><h3>Montagne des Singes</h3><p>Une promenade parmi 280 macaques de Barbarie en liberté, dans une forêt de 24 ha. <a href="https://www.montagnedessinges.com" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/index.jpg" alt="Mont Sainte-Odile" loading="lazy"><div class="corps"><h3>Mont Sainte-Odile</h3><p>Panorama extraordinaire, environnement naturel et archéologique exceptionnel, chemins de randonnée balisés. <a href="https://www.mont-sainte-odile.com" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/aquavallees.jpg" alt="Centre nautique Aquavallées" loading="lazy"><div class="corps"><h3>Centre nautique Aquavallées</h3><p>Bassins baignés de lumière, sauna, hammam, douche à jets et salle de fitness. <a href="https://www.aquavallees.fr" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/noelvallee.png" alt="Marchés de Noël en Alsace" loading="lazy"><div class="corps"><h3>Marchés de Noël en Alsace</h3><p>Gastronomie locale et marchés de Noël pour un moment magique en Alsace. <a href="https://www.noel.alsace" rel="noopener">Site officiel</a></p></div></article>
+      <article class="carte"><img src="https://www.giteleschataigniers.fr/wp-content/uploads/alsaceaventure.jpg" alt="Parc Alsace Aventure" loading="lazy"><div class="corps"><h3>Parc Alsace Aventure</h3><p>9 hectares, 10 parcours dans les arbres de 2 à 25 m, Déval'Tour et vallée des Tyroliennes, au col du Kreuzweg à Breitenbach. <a href="https://www.parc-alsace-aventure.com" rel="noopener">Site officiel</a></p></div></article>
+    </div>
+    <p class="note">Autres idées : <a href="https://www.vinsalsace.com" rel="noopener">Vins d'Alsace</a>, <a href="https://maisondupain.org" rel="noopener">Maison du Pain d'Alsace</a>, <a href="https://www.europapark.com" rel="noopener">Europa-Park</a>, <a href="https://www.batorama.fr" rel="noopener">bateaux promenades de Strasbourg</a>, <a href="https://www.routes-alsace.com" rel="noopener">Routes d'Alsace</a>, <a href="https://www.memorial-alsace-moselle.com" rel="noopener">Mémorial Alsace-Moselle</a>, <a href="https://www.bibliotheque-humaniste.fr" rel="noopener">Bibliothèque Humaniste</a>, <a href="https://www.lechampdufeu.com" rel="noopener">Champ du Feu</a>, <a href="https://www.struthof.fr" rel="noopener">Struthof</a>, <a href="https://www.fort-mutzig.eu" rel="noopener">Fort de Mutzig</a>, <a href="https://www.visitstrasbourg.fr" rel="noopener">Strasbourg</a>, <a href="https://www.tourisme-colmar.com" rel="noopener">Colmar</a>.</p>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <p class="surtitre">Galerie photos</p>
+    <h2>Breitenbach au fil des saisons</h2>
+    <div class="galerie">
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/exterieur0-1024.jpg" alt="Extérieur du gîte" loading="lazy"><figcaption>L'extérieur du gîte</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Exterieur1-1024.jpg" alt="Terrasse et jardin du gîte" loading="lazy"><figcaption>Terrasse et jardin</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/sam-10241.jpg" alt="Salle à manger du gîte" loading="lazy"><figcaption>La salle à manger</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Chambre-rose10241.jpg" alt="Chambre rose du gîte" loading="lazy"><figcaption>Une chambre</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Village.jpg" alt="Village de Breitenbach" loading="lazy"><figcaption>Le village</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Prairie-10241.jpg" alt="Prairie fleurie" loading="lazy"><figcaption>Prairies du Val de Villé</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/Parapentes-1024.jpg" alt="Parapentes" loading="lazy"><figcaption>Parapente au-dessus de la vallée</figcaption></figure>
+      <figure><img src="https://www.giteleschataigniers.fr/wp-content/uploads/entree-village-1024.jpg" alt="Entrée du village fleuri" loading="lazy"><figcaption>Village fleuri</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="acces" class="alt">
+  <div class="wrap">
+    <p class="surtitre">Accès</p>
+    <h2>Comment venir à Breitenbach</h2>
+    <p class="intro">Village de moyenne montagne, l'une des 18 communes de la Vallée de Villé, en Alsace centrale — à quelques kilomètres de la station du Champ du Feu, de la Route des Vins et du château du Haut-Kœnigsbourg. De multiples sentiers de randonnée balisés partent du village.</p>
+    <div class="badges">
+      <span class="badge">Sélestat : 20 km</span>
+      <span class="badge">Colmar : 40 km</span>
+      <span class="badge">Strasbourg : 55 km</span>
+      <span class="badge">Frontière allemande : 45 km</span>
+    </div>
+    <ul class="liste">
+      <li>Paris : 450 km</li>
+      <li>Lyon : 450 km</li>
+      <li>Bruxelles : 484 km</li>
+      <li>Stuttgart : 203 km</li>
+      <li>Munich : 360 km</li>
+    </ul>
+    <p style="margin-top:24px"><a class="btn secondaire" href="https://www.openstreetmap.org/search?query=11%20Site%20des%20Sapins%2067220%20Breitenbach" rel="noopener">🗺️ Voir sur la carte</a></p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="surtitre">Réservation</p>
+    <h2>Lucienne et Charles Fahrlaender</h2>
+    <p>11 Site des Sapins — 67220 Breitenbach</p>
+    <p>Pour toute réservation et renseignement, contactez-nous :</p>
+    <div class="actions">
+      <a class="btn" href="tel:+33388582346">📞 03 88 58 23 46</a>
+      <a class="btn secondaire" href="mailto:fahrlaender-charles@wanadoo.fr">✉️ fahrlaender-charles@wanadoo.fr</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Gîte Les Châtaigniers — Breitenbach, Val de Villé, Alsace · Version modernisée du site <a href="https://www.giteleschataigniers.fr/">giteleschataigniers.fr</a></div>
+</footer>
+
+</body>
+</html>

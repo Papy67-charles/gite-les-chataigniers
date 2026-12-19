@@ -1,0 +1,28 @@
+# Gîte Les Châtaigniers — site modernisé
+
+Copie modernisée du site [giteleschataigniers.fr](https://www.giteleschataigniers.fr/),
+le gîte de Lucienne et Charles Fahrlaender à Breitenbach (67220), dans le Val de Villé en Alsace.
+
+## Contenu
+
+- `index.html` — page unique, responsive (mobile, tablette, ordinateur), sans dépendance :
+  accueil, le gîte, tarifs, Breitenbach et ses environs, à voir / à faire, galerie photos,
+  accès et contact. Le contenu reprend les pages du site actuel
+  (accueil, gîte, tarifs & réservation, Breitenbach, à voir à faire, galerie, accès).
+- Les photos sont chargées depuis le site actuel (`giteleschataigniers.fr/wp-content/uploads/…`).
+  Pour un site 100 % autonome, télécharger les images dans un dossier `images/` et adapter les `src`.
+
+## Publier avec GitHub Pages
+
+1. Dans le dépôt GitHub : **Settings → Pages**.
+2. Source : **Deploy from a branch**, branche `main`, dossier `/ (root)`.
+3. Le site sera accessible à l'adresse `https://<compte>.github.io/<dépôt>/`.
+4. Pour utiliser le nom de domaine `giteleschataigniers.fr`, ajouter le domaine
+   personnalisé dans **Settings → Pages → Custom domain**, puis configurer les DNS
+   chez l'hébergeur actuel selon les instructions de GitHub.
+
+## Contact du gîte
+
+- Téléphone : 03 88 58 23 46
+- E-mail : fahrlaender-charles@wanadoo.fr
+- Adresse : 11 Site des Sapins, 67220 Breitenbach
